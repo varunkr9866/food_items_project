@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home</title>
+    <style>
+      body {
+        background-color: cadetblue;
+        font-size: larger;
+        font-weight: bolder;
+      }
+      #container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+    </style>
+  </head>
+  <body>
+    <h1 style="text-align: center">Update the Food Details</h1>
+
+    <div id="container">
+        <form method="POST" action="/update/store">
+      Enter Food Name: <input name="foodName" type="text" value="<%= foodItem.foodName %>"></input>
+      <br /> <br />
+      Enter Food Quantity in Kilos: 
+      <select name="quantity" value="<%= foodItem.quantity %>">
+        <option value="1">1 KG</option>
+        <option value="2">2 KG</option>
+        <option value="3">3 KG</option>
+        <option value="4">4 KG</option>
+        <option value="5">5 KG</option>
+        </select>
+        <br /> <br />
+        <input type="hidden" name="id" value="<%= foodItem._id %>"/>
+        <button type="submit">Submit</button>
+    </form>
+
+      </div>
+  </body>
+</html>
